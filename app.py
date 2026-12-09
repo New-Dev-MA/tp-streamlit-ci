@@ -1,6 +1,6 @@
 import streamlit as st
 from utils import charger_donnees, calculer_total_ventes
-st.title("Tableau de bord des ventes 2027")
+st.title("Tableau de bord des ventes")
 df = charger_donnees()
 total = calculer_total_ventes(df)
 st.metric("Total des ventes", f"{total} €")
