@@ -1,0 +1,22 @@
+name: Pipeline CI-CD Streamlit
+on:
+ push:
+ branches: [main]
+ pull_request:
+ branches: [main]
+jobs:
+ tests:
+ runs-on: ubuntu-latest
+ steps:
+ - name: Recuperer le code
+ uses: actions/checkout@v4
+ - name: Installer Python
+ uses: actions/setup-python@v5
+ with:
+ python-version: "3.11"
+ - name: Installer les dependances
+ run: pip install -r requirements.txt
+ - name: Verifier le code
+ run: flake8 . --select=E9,F63,F7,F82
+ - name: Executer les tests
+ run: python -m pytest -q
